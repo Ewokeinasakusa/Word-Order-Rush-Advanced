@@ -2,130 +2,28 @@ import { useState, useEffect } from "react"
 
 function App() {
   const levels = {
-    1: [
-      ["I", "run."],
-      ["Dogs", "bark."],
-      ["Birds", "fly."],
-      ["We", "smile."],
-      ["I", "am", "happy."],
-      ["She", "is", "busy."],
-      ["They", "are", "kind."],
-      ["This", "is", "my dog."],
+    7: [
+      ["What", "is", "this?"],
+      ["Can", "you", "swim?"],
+      ["Where", "do", "you", "play?"],
+      ["When", "do", "you", "study?"],
+      ["What", "do", "you", "eat?"],
     ],
 
-    2: [
-      ["I", "play", "soccer."],
-      ["She", "likes", "music."],
-      ["We", "study", "English."],
-      ["They", "watch", "movies."],
-      ["I", "eat", "apples."],
-      ["He", "reads", "books."],
-      ["We", "clean", "rooms."],
-      ["She", "drinks", "milk."],
+    8: [
+      ["I", "gave", "him", "a book."],
+      ["She", "showed", "me", "a picture."],
+      ["We", "sent", "him", "a card."],
+      ["They", "teach", "us", "English."],
     ],
 
-    3: [
-      ["I", "can", "swim."],
-      ["She", "can", "dance."],
-      ["We", "will", "win."],
-      ["He", "will", "come."],
-      ["You", "must", "study."],
-      ["I", "can", "read", "English."],
-      ["They", "can", "play", "tennis."],
+    9: [
+      ["They", "call", "me", "Mike."],
+      ["We", "made", "him", "happy."],
+      ["The game", "made", "us", "excited."],
+      ["She", "keeps", "her room", "clean."],
     ],
 
-    4: [
-      ["I", "play", "soccer", "today."],
-
-      [
-        "We",
-        "study",
-        "English",
-        "every day.",
-      ],
-
-      [
-        "She",
-        "watches",
-        "TV",
-        "at night.",
-      ],
-
-      [
-        "He",
-        "runs",
-        "in the morning.",
-      ],
-
-      [
-        "I",
-        "read",
-        "books",
-        "after school.",
-      ],
-    ],
-
-    5: [
-      [
-        "I",
-        "study",
-        "at school.",
-      ],
-
-      [
-        "She",
-        "plays",
-        "in the park.",
-      ],
-
-      [
-        "We",
-        "eat",
-        "at home.",
-      ],
-
-      [
-        "They",
-        "swim",
-        "in the pool.",
-      ],
-
-      [
-        "He",
-        "reads",
-        "in the library.",
-      ],
-    ],
-
-    6: [
-      [
-        "I",
-        "usually",
-        "play",
-        "soccer.",
-      ],
-
-      [
-        "She",
-        "often",
-        "reads",
-        "books.",
-      ],
-
-      [
-        "We",
-        "always",
-        "eat",
-        "together.",
-      ],
-
-      [
-        "He",
-        "sometimes",
-        "watches",
-        "TV.",
-      ],
-    ],
   }
 
   function shuffle(array) {
@@ -165,16 +63,16 @@ function App() {
     new Audio("/stageclear.mp3")
   )
 
-  const [level, setLevel] = useState(1)
+  const [level, setLevel] = useState(7)
 
   const [problemIndex, setProblemIndex] =
     useState(0)
 
   const [currentProblem, setCurrentProblem] =
-    useState(getProblem(1, 0))
+    useState(getProblem(7, 0))
 
   const [words, setWords] = useState(
-    shuffle(getProblem(1, 0))
+    shuffle(getProblem(7, 0))
   )
 
   const [answer, setAnswer] = useState([])
@@ -235,7 +133,7 @@ function App() {
       nextIndex >= problemsLength
 
     if (isStageComplete) {
-      if (level === 6) {
+      if (level === 9) {
         setIsFinished(true)
 
         const savedBest =
@@ -331,7 +229,7 @@ function App() {
   return (
     <div style={styles.container}>
       <h1 style={styles.title}>
-        English Word Order Rush
+        Word Order Rush Advanced
       </h1>
 
       <div style={styles.level}>
@@ -410,9 +308,9 @@ function App() {
         style={styles.resetButton}
         onClick={() => {
           const firstProblem =
-            getProblem(1, 0)
+            getProblem(7, 0)
 
-          setLevel(1)
+          setLevel(7)
 
           setProblemIndex(0)
 
